@@ -1,0 +1,321 @@
+
+
+<!DOCTYPE html>
+
+<html lang="fa" dir="rtl">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>پروژه‌ی ما</title>
+
+  <style>
+
+    * {
+
+      box-sizing: border-box;
+
+    }
+
+    body {
+
+      margin: 0;
+
+      padding: 20px;
+
+      background: #000;
+
+      color: #fff;
+
+      font-family: Tahoma, Arial, sans-serif;
+
+      text-align: center;
+
+    }
+
+    h1 {
+
+      color: #fff;
+
+      margin-bottom: 25px;
+
+    }
+
+    .profile {
+
+      display: none;
+
+      max-width: 700px;
+
+      margin: auto;
+
+      padding: 20px;
+
+      background: #111;
+
+      border: 1px solid #333;
+
+      border-radius: 15px;
+
+    }
+
+    .profile.active {
+
+      display: block;
+
+    }
+
+    .profile h2 {
+
+      color: #fff;
+
+      margin-bottom: 15px;
+
+    }
+
+    .profile p {
+
+      color: #ddd;
+
+      line-height: 2;
+
+      font-size: 16px;
+
+    }
+
+    .photos {
+
+      display: flex;
+
+      flex-wrap: wrap;
+
+      justify-content: center;
+
+      gap: 12px;
+
+      margin: 20px 0;
+
+    }
+
+    .photos img {
+
+      width: 100%;
+
+      max-width: 280px;
+
+      height: auto;
+
+      border-radius: 12px;
+
+      border: 1px solid #444;
+
+    }
+
+    button {
+
+      background: #222;
+
+      color: white;
+
+      border: 1px solid #666;
+
+      padding: 12px 20px;
+
+      margin: 8px;
+
+      border-radius: 10px;
+
+      font-size: 16px;
+
+      cursor: pointer;
+
+    }
+
+    button:hover {
+
+      background: #444;
+
+    }
+
+    .navigation {
+
+      margin-top: 20px;
+
+    }
+
+    #introduction {
+
+      display: none;
+
+      max-width: 700px;
+
+      margin: 25px auto;
+
+      padding: 20px;
+
+      background: #111;
+
+      border: 1px solid #333;
+
+      border-radius: 15px;
+
+      line-height: 2.2;
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <h1>پروژه‌ی ما</h1>
+
+  <!-- پروفایل کسری -->
+
+  <section class="profile active">
+
+    <h2>کسری جلالی</h2>
+
+    <div class="photos">
+
+      <img src="images/kasra.jpg" alt="تصویر کسری جلالی">
+
+    </div>
+
+    <p>معرفی کسری جلالی</p>
+
+  </section>
+
+  <!-- پروفایل آدرین -->
+
+  <section class="profile">
+
+    <h2>آدرین خائفی‌نژاد</h2>
+
+    <div class="photos">
+
+      <img src="images/adrin.jpg" alt="تصویر آدرین خائفی‌نژاد">
+
+    </div>
+
+    <p>معرفی آدرین خائفی‌نژاد</p>
+
+  </section>
+
+  <!-- پروفایل نیکان -->
+
+  <section class="profile">
+
+    <h2>نیکان بهلول‌بندی</h2>
+
+    <div class="photos">
+
+      <img src="images/nikan1.jpg" alt="تصویر اول نیکان">
+
+      <img src="images/nikan2.jpg" alt="تصویر دوم نیکان">
+
+    </div>
+
+    <p>معرفی نیکان بهلول‌بندی</p>
+
+  </section>
+
+  <div class="navigation">
+
+    <button onclick="previousProfile()">قبلی</button>
+
+    <button onclick="nextProfile()">بعدی</button>
+
+  </div>
+
+  <button onclick="toggleIntroduction()">معرفی پروژه</button>
+
+  <section id="introduction">
+
+    <h2>معرفی پروژه</h2>
+
+    <p>ایده‌ی پروژه: نیکان بهلول‌بندی</p>
+
+    <p>برنامه‌نویس: سید رهام مولایی‌فر</p>
+
+    <p>
+
+      تولید متن‌ها:
+
+      آدرین خائفی‌نژاد،
+
+      نیکان بهلول‌بندی و
+
+      کسری جلالی
+
+    </p>
+
+    <p>معلم: آقای نوروزی</p>
+
+  </section>
+
+  <script>
+
+    let currentProfile = 0;
+
+    const profiles = document.querySelectorAll(".profile");
+
+    function showProfile(index) {
+
+      profiles[currentProfile].classList.remove("active");
+
+      currentProfile = index;
+
+      if (currentProfile < 0) {
+
+        currentProfile = profiles.length - 1;
+
+      }
+
+      if (currentProfile >= profiles.length) {
+
+        currentProfile = 0;
+
+      }
+
+      profiles[currentProfile].classList.add("active");
+
+    }
+
+    function nextProfile() {
+
+      showProfile(currentProfile + 1);
+
+    }
+
+    function previousProfile() {
+
+      showProfile(currentProfile - 1);
+
+    }
+
+    function toggleIntroduction() {
+
+      const introduction = document.getElementById("introduction");
+
+      if (introduction.style.display === "block") {
+
+        introduction.style.display = "none";
+
+      } else {
+
+        introduction.style.display = "block";
+
+      }
+
+    }
+
+  </script>
+
+</body>
+
+</html>
