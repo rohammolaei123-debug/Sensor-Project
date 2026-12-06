@@ -1,69 +1,119 @@
 
+
 <!DOCTYPE html>
+
 <html lang="fa" dir="rtl">
+
 <head>
+
 <meta charset="UTF-8">
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
+
 <title>پروژه ما</title>
 
 <style>
+
 body {
-background:#000;
-color:white;
-font-family:Tahoma;
-text-align:center;
-padding:20px;
+
+  background: #000;
+
+  color: white;
+
+  font-family: Tahoma;
+
+  text-align: center;
+
+  padding: 20px;
+
 }
 
 .profile {
-display:none;
-background:#151515;
-padding:20px;
-border-radius:15px;
-max-width:650px;
-margin:auto;
+
+  display: none;
+
+  background: #151515;
+
+  padding: 20px;
+
+  border-radius: 15px;
+
+  max-width: 650px;
+
+  margin: auto;
+
 }
 
 .profile.active {
-display:block;
+
+  display: block;
+
 }
 
 img {
-width:100%;
-max-width:300px;
-border-radius:12px;
-margin:10px;
+
+  width: 100%;
+
+  max-width: 300px;
+
+  border-radius: 12px;
+
+  margin: 10px;
+
 }
 
 button {
-background:#252525;
-color:white;
-border:1px solid #777;
-padding:12px 20px;
-margin:8px;
-border-radius:10px;
-font-size:16px;
-cursor:pointer;
+
+  background: #252525;
+
+  color: white;
+
+  border: 1px solid #777;
+
+  padding: 12px 20px;
+
+  margin: 8px;
+
+  border-radius: 10px;
+
+  font-size: 16px;
+
+  cursor: pointer;
+
 }
 
 #intro, #details {
-display:none;
-background:#151515;
-padding:20px;
-margin:20px auto;
-max-width:850px;
-line-height:2;
-border-radius:15px;
+
+  display: none;
+
+  background: #151515;
+
+  padding: 20px;
+
+  margin: 20px auto;
+
+  max-width: 850px;
+
+  line-height: 2;
+
+  border-radius: 15px;
+
 }
 
 #details iframe {
-width:100%;
-height:650px;
-border:0;
-border-radius:10px;
-background:white;
+
+  width: 100%;
+
+  height: 650px;
+
+  border: none;
+
+  background: white;
+
 }
+
 </style>
+
 </head>
 
 <body>
@@ -71,22 +121,33 @@ background:white;
 <h1>پروژه ما</h1>
 
 <section class="profile active">
-<h2>کسری جلالی</h2>
-<img src="images/c7a47292-6903-4cbd-9c73-db00abed1972.jpeg">
+
+  <h2>کسری جلالی</h2>
+
+  <img src="images/c7a47292-6903-4cbd-9c73-db00abed1972.jpeg">
+
 </section>
 
 <section class="profile">
-<h2>آدرین خائفی‌نژاد</h2>
-<img src="images/03bb580a-6c81-4bae-8904-0fee9f312410.jpeg">
+
+  <h2>آدرین خائفی‌نژاد</h2>
+
+  <img src="images/03bb580a-6c81-4bae-8904-0fee9f312410.jpeg">
+
 </section>
 
 <section class="profile">
-<h2>نیکان بهلول‌بندی</h2>
-<img src="images/8ea553a4-117c-4235-8b0e-fdc566ae6ed4.jpeg">
-<img src="images/288b7938-8ddd-4d30-aa3c-055fb5f60b29.jpeg">
+
+  <h2>نیکان بهلول‌بندی</h2>
+
+  <img src="images/8ea553a4-117c-4235-8b0e-fdc566ae6ed4.jpeg">
+
+  <img src="images/288b7938-8ddd-4d30-aa3c-055fb5f60b29.jpeg">
+
 </section>
 
 <button onclick="move(-1)">قبلی</button>
+
 <button onclick="move(1)">بعدی</button>
 
 <br>
@@ -96,31 +157,37 @@ background:white;
 <button onclick="toggleDetails()">توضیحات کامل‌تر</button>
 
 <div id="intro">
-<h2>معرفی پروژه</h2>
 
-<p>ایده‌ی پروژه: نیکان بهلول‌بندی</p>
+  <h2>معرفی پروژه</h2>
 
-<p>برنامه‌نویس: سید رهام مولایی‌فر</p>
+  <p>ایده‌ی پروژه: نیکان بهلول‌بندی</p>
 
-<p>تولید متن‌ها: آدرین خائفی‌نژاد، نیکان بهلول‌بندی و کسری جلالی</p>
+  <p>برنامه‌نویس: سید رهام مولایی‌فر</p>
 
-<p>معلم: آقای نوروزی</p>
+  <p>تولید متن‌ها: آدرین خائفی‌نژاد، نیکان بهلول‌بندی و کسری جلالی</p>
+
+  <p>معلم: آقای نوروزی</p>
+
 </div>
 
 <div id="details">
-<h2>توضیحات کامل‌تر پروژه</h2>
 
-<iframe id="presentation" allowfullscreen></iframe>
+  <h2>توضیحات کامل‌تر</h2>
 
-<br>
+  <iframe id="presentation"></iframe>
 
-<a id="openPresentation" target="_blank" rel="noopener">
-<button>باز کردن جداگانه ارائه</button>
-</a>
+  <p>
 
-<br>
+    <a id="downloadPresentation" target="_blank">
 
-<button onclick="toggleDetails()">بستن توضیحات</button>
+      <button>باز کردن یا دانلود پاورپوینت</button>
+
+    </a>
+
+  </p>
+
+  <button onclick="toggleDetails()">بستن</button>
+
 </div>
 
 <script>
@@ -130,46 +197,59 @@ let current = 0;
 const profiles = document.querySelectorAll('.profile');
 
 function move(step) {
-profiles[current].classList.remove('active');
 
-current = (current + step + profiles.length) % profiles.length;
+  profiles[current].classList.remove('active');
 
-profiles[current].classList.add('active');
+  current = (current + step + profiles.length) % profiles.length;
+
+  profiles[current].classList.add('active');
+
 }
 
 function toggleIntro() {
-const intro = document.getElementById('intro');
 
-intro.style.display =
-intro.style.display === 'block' ? 'none' : 'block';
+  const intro = document.getElementById('intro');
+
+  intro.style.display =
+
+    intro.style.display === 'block' ? 'none' : 'block';
+
 }
 
 function toggleDetails() {
-const details = document.getElementById('details');
 
-if (details.style.display !== 'block') {
+  const details = document.getElementById('details');
 
-const fileURL =
-'https://raw.githubusercontent.com/rohammolaei123-debug/Sensor-Project/main/PDF1.1.pptx/PDF1.1.pptx';
+  if (details.style.display !== 'block') {
 
-const viewerURL =
-'https://view.officeapps.live.com/op/embed.aspx?src=' +
-encodeURIComponent(fileURL);
+    const fileURL =
 
-document.getElementById('presentation').src = viewerURL;
+      'https://raw.githubusercontent.com/rohammolaei123-debug/Sensor-Project/main/PDF1.1.pptx';
 
-document.getElementById('openPresentation').href =
-'https://view.officeapps.live.com/op/view.aspx?src=' +
-encodeURIComponent(fileURL);
+    const viewerURL =
 
-details.style.display = 'block';
+      'https://view.officeapps.live.com/op/embed.aspx?src=' +
 
-} else {
-details.style.display = 'none';
-}
+      encodeURIComponent(fileURL);
+
+    document.getElementById('presentation').src = viewerURL;
+
+    document.getElementById('downloadPresentation').href =
+
+      'https://github.com/rohammolaei123-debug/Sensor-Project/blob/main/PDF1.1.pptx';
+
+    details.style.display = 'block';
+
+  } else {
+
+    details.style.display = 'none';
+
+  }
+
 }
 
 </script>
 
 </body>
+
 </html>
