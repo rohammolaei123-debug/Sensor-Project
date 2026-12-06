@@ -1,31 +1,69 @@
+
 <!DOCTYPE html>
-
 <html lang="fa" dir="rtl">
-
 <head>
-
 <meta charset="UTF-8">
-
 <meta name="viewport" content="width=device-width, initial-scale=1">
-
 <title>پروژه ما</title>
 
 <style>
+body {
+background:#000;
+color:white;
+font-family:Tahoma;
+text-align:center;
+padding:20px;
+}
 
-body{background:#000;color:white;font-family:Tahoma;text-align:center;padding:20px}
+.profile {
+display:none;
+background:#151515;
+padding:20px;
+border-radius:15px;
+max-width:650px;
+margin:auto;
+}
 
-.profile{display:none;background:#151515;padding:20px;border-radius:15px;max-width:650px;margin:auto}
+.profile.active {
+display:block;
+}
 
-.profile.active{display:block}
+img {
+width:100%;
+max-width:300px;
+border-radius:12px;
+margin:10px;
+}
 
-img{width:100%;max-width:300px;border-radius:12px;margin:10px}
+button {
+background:#252525;
+color:white;
+border:1px solid #777;
+padding:12px 20px;
+margin:8px;
+border-radius:10px;
+font-size:16px;
+cursor:pointer;
+}
 
-button{background:#252525;color:white;border:1px solid #777;padding:12px 20px;margin:8px;border-radius:10px;font-size:16px}
+#intro, #details {
+display:none;
+background:#151515;
+padding:20px;
+margin:20px auto;
+max-width:850px;
+line-height:2;
+border-radius:15px;
+}
 
-#intro{display:none;background:#151515;padding:20px;margin:20px auto;max-width:650px;line-height:2}
-
+#details iframe {
+width:100%;
+height:650px;
+border:0;
+border-radius:10px;
+background:white;
+}
 </style>
-
 </head>
 
 <body>
@@ -33,41 +71,31 @@ button{background:#252525;color:white;border:1px solid #777;padding:12px 20px;ma
 <h1>پروژه ما</h1>
 
 <section class="profile active">
-
 <h2>کسری جلالی</h2>
-
 <img src="images/c7a47292-6903-4cbd-9c73-db00abed1972.jpeg">
-
 </section>
 
 <section class="profile">
-
 <h2>آدرین خائفی‌نژاد</h2>
-
 <img src="images/03bb580a-6c81-4bae-8904-0fee9f312410.jpeg">
-
 </section>
 
 <section class="profile">
-
 <h2>نیکان بهلول‌بندی</h2>
-
 <img src="images/8ea553a4-117c-4235-8b0e-fdc566ae6ed4.jpeg">
-
 <img src="images/288b7938-8ddd-4d30-aa3c-055fb5f60b29.jpeg">
-
 </section>
 
 <button onclick="move(-1)">قبلی</button>
-
 <button onclick="move(1)">بعدی</button>
 
 <br>
 
-<button onclick="document.getElementById('intro').style.display='block'">معرفی پروژه</button>
+<button onclick="toggleIntro()">معرفی پروژه</button>
+
+<button onclick="toggleDetails()">توضیحات کامل‌تر</button>
 
 <div id="intro">
-
 <h2>معرفی پروژه</h2>
 
 <p>ایده‌ی پروژه: نیکان بهلول‌بندی</p>
@@ -77,27 +105,71 @@ button{background:#252525;color:white;border:1px solid #777;padding:12px 20px;ma
 <p>تولید متن‌ها: آدرین خائفی‌نژاد، نیکان بهلول‌بندی و کسری جلالی</p>
 
 <p>معلم: آقای نوروزی</p>
+</div>
 
+<div id="details">
+<h2>توضیحات کامل‌تر پروژه</h2>
+
+<iframe id="presentation" allowfullscreen></iframe>
+
+<br>
+
+<a id="openPresentation" target="_blank" rel="noopener">
+<button>باز کردن جداگانه ارائه</button>
+</a>
+
+<br>
+
+<button onclick="toggleDetails()">بستن توضیحات</button>
 </div>
 
 <script>
 
-let current=0;
+let current = 0;
 
-const profiles=document.querySelectorAll('.profile');
+const profiles = document.querySelectorAll('.profile');
 
-function move(step){
-
+function move(step) {
 profiles[current].classList.remove('active');
 
-current=(current+step+profiles.length)%profiles.length;
+current = (current + step + profiles.length) % profiles.length;
 
 profiles[current].classList.add('active');
+}
 
+function toggleIntro() {
+const intro = document.getElementById('intro');
+
+intro.style.display =
+intro.style.display === 'block' ? 'none' : 'block';
+}
+
+function toggleDetails() {
+const details = document.getElementById('details');
+
+if (details.style.display !== 'block') {
+
+const fileURL =
+'https://raw.githubusercontent.com/rohammolaei123-debug/Sensor-Project/main/PDF1.1.pptx/PDF1.1.pptx';
+
+const viewerURL =
+'https://view.officeapps.live.com/op/embed.aspx?src=' +
+encodeURIComponent(fileURL);
+
+document.getElementById('presentation').src = viewerURL;
+
+document.getElementById('openPresentation').href =
+'https://view.officeapps.live.com/op/view.aspx?src=' +
+encodeURIComponent(fileURL);
+
+details.style.display = 'block';
+
+} else {
+details.style.display = 'none';
+}
 }
 
 </script>
 
 </body>
-
 </html>
